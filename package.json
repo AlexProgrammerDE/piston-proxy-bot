@@ -10,16 +10,17 @@
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "prepare": "lefthook install",
+    "prepare": "lefthook install && effect-tsgo patch --no-typescript --oxlint --tsrs",
     "pre-commit": "lefthook run pre-commit"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "2.0.0-rc.3",
+    "@effect/tsgo": "0.76.0",
     "cf": "1.0.0-rc.2",
     "lefthook": "2.2.2",
     "oxfmt": "0.79.0",
-    "oxlint": "1.94.0",
-    "oxlint-tsgolint": "7.0.2008",
+    "oxlint": "1.96.0",
+    "tsrs": "7.1.0-beta.tsrs9",
     "vite": "8.3.8"
   }
 }
