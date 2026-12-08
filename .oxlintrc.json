@@ -152,9 +152,7 @@
     "unicorn/no-document-cookie": "error",
     "eslint/no-param-reassign": "error",
     "eslint/no-alert": "error",
-    "oxc/no-barrel-file": "error",
-
-    "eslint/no-useless-assignment": "error"
+    "oxc/no-barrel-file": "error"
   },
   "overrides": [
     {
