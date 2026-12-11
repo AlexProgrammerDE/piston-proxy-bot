@@ -14,9 +14,9 @@
     "pre-commit": "lefthook run pre-commit"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "2.0.1",
+    "@cloudflare/vite-plugin": "2.0.3",
     "@effect/tsgo": "0.76.2",
-    "cf": "1.0.0",
+    "cf": "1.1.0",
     "lefthook": "2.3.2",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
