@@ -15,6 +15,11 @@
       "description": "@effect/tsgo 0.76.2 does not support tsrs 7.1.0-rc.3. Remove after @effect/tsgo supports it.",
       "matchPackageNames": ["tsrs"],
       "allowedVersions": "!/^7\\.1\\.0-rc\\.3$/"
+    },
+    {
+      "description": "@effect/tsgo 0.76.2 patches only oxlint 1.94.0, 1.96.0 and 1.97.0, so its prepare step fails on any other release. Raise this limit when an @effect/tsgo release supports a newer oxlint, and update both together.",
+      "matchPackageNames": ["oxlint"],
+      "allowedVersions": "<=1.97.0"
     }
   ]
 }
