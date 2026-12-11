@@ -10,6 +10,11 @@
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "automerge": true,
       "automergeType": "branch"
+    },
+    {
+      "description": "@effect/tsgo 0.76.2 does not support tsrs 7.1.0-rc.3. Remove after @effect/tsgo supports it.",
+      "matchPackageNames": ["tsrs"],
+      "allowedVersions": "!/^7\\.1\\.0-rc\\.3$/"
     }
   ]
 }
