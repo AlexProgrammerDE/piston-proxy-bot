@@ -3,20 +3,24 @@
 use std::{
     env,
     error::Error,
+    fs,
     io::{self, ErrorKind},
 };
 
 use piston_proxy_commands::global_commands;
-use piston_proxy_register::parse_application_id;
+use piston_proxy_register::{parse_application_id, validate_development_environment};
 use twilight_http::Client;
 use twilight_model::id::{Id, marker::ApplicationMarker};
 
 fn load_development_environment() -> Result<(), Box<dyn Error>> {
-    match dotenvy::from_filename(".dev.vars") {
-        Ok(_) => Ok(()),
-        Err(dotenvy::Error::Io(error)) if error.kind() == ErrorKind::NotFound => Ok(()),
-        Err(error) => Err(error.into()),
-    }
+    let contents = match fs::read(".dev.vars") {
+        Ok(contents) => contents,
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(()),
+        Err(error) => return Err(error.into()),
+    };
+    validate_development_environment(&contents)?;
+    dotenvy::from_read(contents.as_slice())?;
+    Ok(())
 }
 
 fn required_environment_variable(name: &str) -> Result<String, io::Error> {

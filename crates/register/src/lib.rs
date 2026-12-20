@@ -6,6 +6,25 @@ use std::io::{self, ErrorKind};
 
 use twilight_model::id::{Id, marker::ApplicationMarker};
 
+/// Rejects dotenv variable substitution before parsing a development environment file.
+///
+/// Dotenvy's substitution support can expand earlier values exponentially. The registration
+/// utility only needs literal Discord credentials, so substitutions are not supported here.
+///
+/// # Errors
+///
+/// Returns an error if the file contains a substitution marker.
+pub fn validate_development_environment(contents: &[u8]) -> io::Result<()> {
+    if contents.contains(&b'$') {
+        return Err(io::Error::new(
+            ErrorKind::InvalidData,
+            "variable substitution is not supported in .dev.vars",
+        ));
+    }
+
+    Ok(())
+}
+
 /// Parses the `DISCORD_APPLICATION_ID` value from the local configuration.
 ///
 /// # Errors
@@ -30,7 +49,18 @@ mod tests {
 
     use twilight_model::id::Id;
 
-    use super::parse_application_id;
+    use super::{parse_application_id, validate_development_environment};
+
+    #[test]
+    fn rejects_variable_substitution_in_the_development_file() {
+        let error = validate_development_environment(b"D=value\nD=$D$D\n")
+            .expect_err("variable substitution should be rejected");
+        assert_eq!(
+            error.kind(),
+            ErrorKind::InvalidData,
+            "substitution should be invalid data"
+        );
+    }
 
     #[test]
     fn rejects_a_zero_application_id_from_the_development_file() {
