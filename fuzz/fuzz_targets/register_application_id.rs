@@ -7,11 +7,15 @@
 use std::io::Cursor;
 
 use libfuzzer_sys::fuzz_target;
-use piston_proxy_register::parse_application_id;
+use piston_proxy_register::{parse_application_id, validate_development_environment};
 
 fuzz_target!(|data: &[u8]| {
-    // `from_read_iter` uses the same parser as `from_filename` in the
-    // registration utility, without changing the process environment.
+    if validate_development_environment(data).is_err() {
+        return;
+    }
+
+    // `from_read_iter` uses the same parser as `from_read` in the registration
+    // utility, without changing the process environment.
     for item in dotenvy::from_read_iter(Cursor::new(data)) {
         let Ok((key, value)) = item else {
             return;
