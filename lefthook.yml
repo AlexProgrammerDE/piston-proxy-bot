@@ -11,8 +11,18 @@ pre-commit:
     oxfmt:
       glob: "*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc,md,mdx,yml,yaml,toml,css,scss,less,html,vue,svelte,astro,graphql,gql,xml,svg,hbs,handlebars}"
       run: bun run format:check
+    secrets:
+      run: bun scripts/check-staged-secrets.ts
 
 pre-push:
+  commands:
+    verify-push:
+      use_stdin: true
+      run: sh .lefthook/push.sh
+
+push-checks:
+  # The pre-push wrapper overrides this default with the actual updated paths.
+  files: git ls-files
   commands:
     cargo-deny:
       glob: "{Cargo.toml,**/Cargo.toml,Cargo.lock,deny.toml}"
@@ -23,6 +33,18 @@ pre-push:
     worker-lint:
       glob: "{*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,rs},Cargo.toml,Cargo.lock,rust-toolchain.toml,package.json,bun.lock,.oxlintrc.json,scripts/build-worker.sh}"
       run: bun run build && bun run lint
+    rust-tests:
+      glob:
+        [
+          "*.rs",
+          "Cargo.lock",
+          "Cargo.toml",
+          "rust-toolchain*",
+          ".cargo/**",
+          "**/Cargo.lock",
+          "**/Cargo.toml",
+        ]
+      run: cargo test --locked --workspace
 
 commit-msg:
   commands:
