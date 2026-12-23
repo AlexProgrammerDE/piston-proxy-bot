@@ -14,7 +14,7 @@
     "pre-commit": "lefthook run pre-commit"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "2.2.2",
+    "@cloudflare/vite-plugin": "2.2.3",
     "@effect/tsgo": "0.79.0",
     "@secretlint/core": "13.1.0",
     "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
