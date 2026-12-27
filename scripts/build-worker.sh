@@ -2,12 +2,14 @@
 
 set -eu
 
-RUST_TOOLCHAIN_VERSION="1.97.1"
+RUST_TOOLCHAIN_VERSION="$(bun -p 'require("./rust-toolchain.toml").toolchain.channel')"
 WASM_TARGET="wasm32-unknown-unknown"
-WORKER_BUILD_VERSION="0.9.0"
+# worker-build accepts only the matching 0.x series of the worker crate.
+WORKER_BUILD_VERSION="$(bun -p 'require("./Cargo.toml").dependencies.worker')"
+worker_tools="$PWD/target/worker-tools"
 
 worker_cargo_home="${CARGO_HOME:-${HOME:?HOME must be set}/.cargo}"
-PATH="${worker_cargo_home}/bin:${PATH}"
+PATH="${worker_tools}/bin:${worker_cargo_home}/bin:${PATH}"
 export PATH
 
 if ! command -v rustup >/dev/null 2>&1; then
@@ -34,6 +36,7 @@ case "${installed_worker_build_version}" in
   "${WORKER_BUILD_VERSION}" | "worker-build ${WORKER_BUILD_VERSION}") ;;
   *)
     rustup run "${RUST_TOOLCHAIN_VERSION}" cargo install worker-build \
+      --root "${worker_tools}" \
       --version "${WORKER_BUILD_VERSION}" \
       --locked
     ;;
