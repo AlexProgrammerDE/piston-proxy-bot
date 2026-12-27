@@ -24,7 +24,8 @@ and the Cloudflare Vite plugin. `scripts/build-worker.sh` uses the toolchain
 from `rust-toolchain.toml` and the `worker` version from `Cargo.toml`. If your
 `worker-build` version differs, the script installs a matching copy under
 `target/worker-tools` and leaves your global installation alone.
-Install cargo-deny 0.20.2 to run the workspace dependency check.
+For the workspace dependency check, install the
+[cargo-deny version used in CI](.github/workflows/cargo-deny.yml).
 
 ## Configure local development
 
